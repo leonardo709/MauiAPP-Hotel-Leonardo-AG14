@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
+             Title="Contratação de Hospedagem"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="15"
+                             Spacing="15">
+
+            <Label Text="Cálculo da Diária"
+                   FontFamily="𝐒𝐞𝐫𝐢𝐟 𝐁𝐨𝐥𝐝"
+                   FontSize="42"
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}" />
+
+            <Frame Padding="15"
+                   CornerRadius="15">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Grid RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="*,Auto,2*"
+                          RowSpacing="10"
+                          ColumnSpacing="10">
+
+                        <Label Grid.Row="0"
+                               Grid.Column="0"
+                               Text="Adultos:" />
+
+                        <Label Grid.Row="0"
+                               Grid.Column="1"
+                               TextColor="{StaticResource Primary}"
+                               Text="{Binding Adultos}" />
+
+                        <Stepper Grid.Row="0"
+                                 Grid.Column="2"
+                                 Minimum="0"
+                                 Maximum="10"
+                                 Increment="1"
+                                 Value="{Binding Adultos, Mode=TwoWay}" />
+
+                        <Label Grid.Row="1"
+                               Grid.Column="0"
+                               Text="Crianças:" />
+
+                        <Label Grid.Row="1"
+                               Grid.Column="1"
+                               TextColor="{StaticResource Primary}"
+                               Text="{Binding Criancas}" />
+
+                        <Stepper Grid.Row="1"
+                                 Grid.Column="2"
+                                 Minimum="0"
+                                 Maximum="10"
+                                 Increment="1"
+                                 Value="{Binding Criancas, Mode=TwoWay}" />
+
+                    </Grid>
+
+                    <Frame Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="ESCOLHA SUA SUÍTE"
+                                   FontSize="18"
+                                   TextColor="{StaticResource Primary}" />
+
+                            <Picker Title="Selecione sua acomodação"
+                                    ItemsSource="{Binding Suites}"
+                                    ItemDisplayBinding="{Binding Nome}"
+                                    SelectedItem="{Binding SuiteSelecionada, Mode=TwoWay}" />
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Padding="10">
+                        <VerticalStackLayout Spacing="10">
+
+                            <Label Text="PERÍODO DA ESTADIA"
+                                   FontSize="18"
+                                   TextColor="{StaticResource Primary}" />
+
+                            <HorizontalStackLayout HorizontalOptions="Center">
+                                <Label Text="Check-in:"
+                                       VerticalOptions="Center" />
+                                <DatePicker Format="dd/MM/yyyy"
+                                            Date="{Binding CheckIn, Mode=TwoWay}" />
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout HorizontalOptions="Center">
+                                <Label Text="Check-out:"
+                                       VerticalOptions="Center" />
+                                <DatePicker Format="dd/MM/yyyy"
+                                            Date="{Binding CheckOut, Mode=TwoWay}" />
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Label Text="{Binding ValorTotalFormatado}"
+                           FontSize="22"
+                           TextColor="{StaticResource Primary}" />
+
+                    <Button Text="Avançar"
+                            Clicked="Button_Clicked" />
+
+                    <Button Text="Sobre"
+                            Clicked="OnSobreClicked" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
